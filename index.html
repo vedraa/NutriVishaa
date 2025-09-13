@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>NutriVisha - Belajar Gizi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Style -->
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f0fff4; color: #2d3748; }
+    header { background: #2b6cb0; color: white; padding: 15px; text-align: center; }
+    h1 { margin: 0; font-size: 24px; }
+    .container { padding: 20px; max-width: 600px; margin: auto; }
+    .card { background: white; border-radius: 15px; padding: 20px; margin: 15px 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; border: none; cursor: pointer; font-size: 16px; margin-top: 10px; }
+    .btn-primary { background: #2b6cb0; color: white; width: 100%; }
+    .btn-secondary { background: #48bb78; color: white; width: 100%; }
+    .quiz-option { background: #edf2f7; padding: 12px; border-radius: 8px; margin: 8px 0; cursor: pointer; transition: 0.3s; }
+    .quiz-option:hover { background: #bee3f8; }
+    .correct { background: #9ae6b4 !important; }
+    .wrong { background: #feb2b2 !important; }
+    #score { font-size: 20px; text-align: center; margin: 15px 0; }
+    footer { background: #2b6cb0; color: white; text-align: center; padding: 10px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍎 NutriVisha</h1>
+    <p>Belajar Gizi Sehat dengan Cara Seru!</p>
+  </header>
+
+  <div class="container">
+    <!-- Deskripsi Aplikasi -->
+    <div id="intro" class="card">
+      <h2>Selamat Datang 👋</h2>
+      <p><b>NutriVisha</b> adalah aplikasi kuis edukasi gizi, mirip seperti Duolingo, tapi fokus pada nutrisi. 
+      Cocok digunakan oleh anak-anak hingga remaja untuk meningkatkan pemahaman tentang makanan sehat.</p>
+      <p>Aplikasi ini bisa digunakan langsung di Android sebagai APK melalui AppsGeyser.</p>
+      <button class="btn btn-primary" onclick="startQuiz()">Mulai Belajar ➡️</button>
+    </div>
+
+    <!-- Kuis -->
+    <div id="quiz" class="card" style="display:none;">
+      <h2>Kuis Seputar Gizi 🥗</h2>
+      <p id="question">Pertanyaan akan muncul di sini</p>
+      <div id="options"></div>
+    </div>
+
+    <!-- Hasil -->
+    <div id="result" class="card" style="display:none;">
+      <h2>🎉 Selesai!</h2>
+      <p id="score"></p>
+      <p id="badge"></p>
+      <button class="btn btn-secondary" onclick="restart()">Ulangi 🔄</button>
+    </div>
+  </div>
+
+  <footer>
+    NutriVisha © 2025 | Belajar Gizi untuk Remaja
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const questions = [
+      { q: "Nasi, roti, jagung termasuk kelompok makanan apa?", options: ["Protein", "Karbohidrat", "Vitamin"], answer: "Karbohidrat" },
+      { q: "Sayur dan buah kaya akan?", options: ["Vitamin & Mineral", "Lemak", "Protein"], answer: "Vitamin & Mineral" },
+      { q: "Telur dan ikan adalah sumber?", options: ["Karbohidrat", "Protein", "Gula"], answer: "Protein" },
+      { q: "Susu adalah sumber utama?", options: ["Kalsium", "Serat", "Lemak jenuh"], answer: "Kalsium" },
+      { q: "Makanan cepat saji sebaiknya dikonsumsi?", options: ["Setiap hari", "Sesekali", "Tidak pernah"], answer: "Sesekali" }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function startQuiz() {
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('quiz').style.display = 'block';
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      if (current >= questions.length) return endQuiz();
+      const q = questions[current];
+      document.getElementById('question').innerText = q.q;
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('div');
+        btn.innerText = opt;
+        btn.className = 'quiz-option';
+        btn.onclick = () => checkAnswer(btn, opt);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(el, answer) {
+      const q = questions[current];
+      if (answer === q.answer) {
+        el.classList.add('correct');
+        score++;
+      } else {
+        el.classList.add('wrong');
+      }
+      setTimeout(() => {
+        current++;
+        loadQuestion();
+      }, 700);
+    }
+
+    function endQuiz() {
+      document.getElementById('quiz').style.display = 'none';
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('score').innerText = `Skor kamu: ${score}/${questions.length}`;
+      document.getElementById('badge').innerText = score === questions.length ? "🏅 Hebat! Kamu Ahli Gizi Muda!" : "Terus berlatih untuk lebih paham 💪";
+    }
+
+    function restart() {
+      current = 0;
+      score = 0;
+      document.getElementById('result').style.display = 'none';
+      document.getElementById('intro').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
